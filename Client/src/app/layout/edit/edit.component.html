@@ -1,0 +1,172 @@
+<div class="post-form-wrapper">
+  <div class="post-form-container">
+    <!-- Header -->
+    <div class="form-header">
+      <div class="form-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+      </div>
+      <h2 class="form-title">Edit Post</h2>
+      <p class="form-subtitle">Update your post content</p>
+    </div>
+
+    <!-- Form Body -->
+    <div class="form-body">
+      <!-- Loading State -->
+      <div *ngIf="isLoading" style="text-align: center; padding: 3rem;">
+        <div class="spinner" style="margin: 0 auto 1rem;"></div>
+        <p style="color: #64748b;">Loading post data...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="loadError" style="background: #fef2f2; border: 2px solid #fecaca; border-radius: 12px; padding: 1.5rem; text-align: center; color: #991b1b;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 1rem; color: #dc2626;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <p style="margin: 0 0 1rem 0; font-weight: 600;">{{ loadError }}</p>
+        <button type="button" class="btn btn-secondary" (click)="onCancel()" style="width: auto; margin: 0 auto;">
+          Go Back
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="postForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading && !loadError">
+        <div class="form-grid">
+          <!-- Title -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Title</span>
+              <span class="required-mark">*</span>
+            </label>
+            <input 
+              formControlName="title" 
+              type="text" 
+              class="form-control"
+              [class.invalid]="postForm.get('title')?.invalid && postForm.get('title')?.touched"
+              placeholder="Enter an engaging title for your post" 
+              maxlength="200"
+              (input)="onTitleChange()"
+            />
+            <div class="char-counter" [class.warning]="titleLength > 150" [class.error]="titleLength >= 200">
+              {{ titleLength }}/200 characters
+            </div>
+            <div class="validation-message" *ngIf="postForm.get('title')?.invalid && postForm.get('title')?.touched">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>Title is required</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Content</span>
+              <span class="required-mark">*</span>
+            </label>
+            <textarea 
+              formControlName="content" 
+              rows="8" 
+              class="form-control"
+              [class.invalid]="postForm.get('content')?.invalid && postForm.get('content')?.touched"
+              placeholder="Write your post content here..."
+              (input)="onContentChange()"
+            ></textarea>
+            <div class="char-counter">
+              {{ contentLength }} characters
+            </div>
+            <div class="validation-message" *ngIf="postForm.get('content')?.invalid && postForm.get('content')?.touched">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>Content is required</span>
+            </div>
+          </div>
+
+          <!-- Two Column Row -->
+          <div class="form-row">
+            <!-- Category -->
+            <div class="form-group">
+              <label class="form-label">
+                <span>Category</span>
+                <span class="required-mark">*</span>
+              </label>
+              <select 
+                formControlName="categoryId" 
+                class="form-control"
+                [class.invalid]="postForm.get('categoryId')?.invalid && postForm.get('categoryId')?.touched"
+              >
+                <option [value]="null" disabled>Select a category</option>
+                <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+              </select>
+              <div class="validation-message" *ngIf="postForm.get('categoryId')?.invalid && postForm.get('categoryId')?.touched">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>Category is required</span>
+              </div>
+            </div>
+
+            <!-- Status -->
+            <div class="form-group">
+              <label class="form-label">
+                <span>Status</span>
+              </label>
+              <select formControlName="status" class="form-control">
+                <option [value]="0">📝 Draft</option>
+                <option [value]="1">✅ Published</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Tags</span>
+              <span style="color: #64748b; font-weight: 400; font-size: 0.85rem;">(Optional - Hold Ctrl/Cmd to select multiple)</span>
+            </label>
+            <select multiple formControlName="tagIds" class="form-control">
+              <option *ngFor="let tag of tags" [value]="tag.id">{{ tag.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="onCancel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Cancel</span>
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="postForm.invalid || isSubmitting">
+            <svg *ngIf="!isSubmitting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div *ngIf="isSubmitting" class="spinner" style="width: 20px; height: 20px; border-width: 2px; margin: 0;"></div>
+            <span>{{ isSubmitting ? 'Updating...' : 'Update Post' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" *ngIf="isSubmitting">
+  <div class="loading-content">
+    <div class="spinner"></div>
+    <p style="margin: 0; font-weight: 600; color: #1e293b;">Updating your post...</p>
+  </div>
+</div>

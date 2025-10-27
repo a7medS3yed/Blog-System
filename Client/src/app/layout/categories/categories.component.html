@@ -1,0 +1,18 @@
+<div class="p-4 bg-white rounded-2xl shadow-md">
+  <h2 class="text-xl font-semibold mb-3">📂 Categories</h2>
+
+  <div *ngIf="loading" class="text-gray-500">Loading categories...</div>
+
+  <div *ngIf="!loading && errorMessage" class="text-red-500">
+    {{ errorMessage }}
+  </div>
+
+  <ul *ngIf="!loading && !errorMessage" class="space-y-2">
+    <li
+      *ngFor="let category of categories"
+      class="p-2 border rounded-lg hover:bg-gray-100 transition"
+    >
+      {{ category.name }}
+    </li>
+  </ul>
+</div>

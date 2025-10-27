@@ -1,0 +1,84 @@
+<div class="post-form-wrapper">
+  <div class="post-form-container">
+    <!-- Header -->
+    <div class="form-header">
+      <div class="form-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </div>
+      <h2 class="form-title">Create New Category</h2>
+      <p class="form-subtitle">Share your thoughts with the world</p>
+    </div>
+  
+
+    <!-- Form Body -->
+    <div class="form-body">
+      <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <!-- Name -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Name</span>
+              <span class="required-mark">*</span>
+            </label>
+             <input 
+              formControlName="name" 
+              type="text" 
+              class="form-control"
+              [class.invalid]="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched"
+              placeholder="Enter name for your category" 
+              maxlength="200"
+              
+            />
+          
+            <!-- <div class="char-counter" [class.warning]="titleLength > 150" [class.error]="titleLength >= 200">
+              {{ titleLength }}/200 characters
+            </div> -->
+            <div class="validation-message" *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>Name is required</span>
+            </div>
+          </div>
+
+
+         
+
+         
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="onCancel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Cancel</span>
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid || isSubmitting">
+            <svg *ngIf="!isSubmitting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <div *ngIf="isSubmitting" class="spinner" style="width: 20px; height: 20px; border-width: 2px; margin: 0;"></div>
+            <span>{{ isSubmitting ? 'Creating...' : 'Create Category' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" *ngIf="isSubmitting">
+  <div class="loading-content">
+    <div class="spinner"></div>
+    <p style="margin: 0; font-weight: 600; color: #1e293b;">Creating your post...</p>
+  </div>
+</div>

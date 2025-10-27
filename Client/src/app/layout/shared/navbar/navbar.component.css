@@ -1,0 +1,161 @@
+/* Navbar sticky behavior */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Gradient text effect */
+.bg-clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Mobile menu slide down animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+/* Active link styles */
+a.bg-blue-600 {
+  position: relative;
+}
+
+a.bg-blue-600::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+}
+
+/* Hover effects for links */
+a:not(.bg-blue-600):hover,
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* Focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Mobile menu backdrop */
+@media (max-width: 768px) {
+  .md\:hidden {
+    display: block;
+  }
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Logo hover effect */
+.group:hover .group-hover\:scale-110 {
+  transform: scale(1.1);
+}
+
+/* Button ripple effect */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Backdrop blur support */
+@supports (backdrop-filter: blur(10px)) {
+  .backdrop-blur-lg {
+    backdrop-filter: blur(16px);
+  }
+  
+  .backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile menu item animation */
+@media (max-width: 768px) {
+  .space-y-1 > * {
+    animation: fadeInUp 0.3s ease-out forwards;
+    opacity: 0;
+  }
+  
+  .space-y-1 > *:nth-child(1) { animation-delay: 0.05s; }
+  .space-y-1 > *:nth-child(2) { animation-delay: 0.1s; }
+  .space-y-1 > *:nth-child(3) { animation-delay: 0.15s; }
+  .space-y-1 > *:nth-child(4) { animation-delay: 0.2s; }
+  .space-y-1 > *:nth-child(5) { animation-delay: 0.25s; }
+  .space-y-1 > *:nth-child(6) { animation-delay: 0.3s; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Print styles */
+@media print {
+  nav {
+    position: static;
+  }
+  
+  button,
+  .md\:hidden {
+    display: none !important;
+  }
+}

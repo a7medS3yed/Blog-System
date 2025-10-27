@@ -1,0 +1,84 @@
+<div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-blue-200">
+  <!-- Category Badge (Floating) -->
+
+     <div class="absolute hidden group-hover:block top-4 right-4">
+       <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-xs font-semibold rounded-full shadow-lg">
+         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+         </svg>
+         {{ post.categoryName }}
+       </span>
+     </div>
+
+  <!-- Card Content -->
+  <div class="p-6 relative">
+    <!-- Post Title -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-3 pr-24 group-hover:text-blue-600 transition-colors duration-200 line-clamp-2">
+      {{ post.title }}
+    </h2>
+
+    <!-- Author & Date Info -->
+    <div class="flex items-center gap-4 mb-4 text-sm">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold text-xs shadow-md">
+          {{ post.authorName.charAt(0).toUpperCase() }}
+        </div>
+        <div>
+          <p class="font-semibold text-gray-800">{{ post.authorName }}</p>
+          <p class="text-xs text-gray-500">{{ post.createdAt | date:'MMM d, yyyy' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post Content Preview -->
+    <p class="text-gray-600 text-sm leading-relaxed mb-5 line-clamp-3">
+      {{ post.content }}
+    </p>
+
+    <!-- Divider -->
+    <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-4"></div>
+
+    <!-- Footer: Stats & Action -->
+    <div class="flex justify-between items-center ">
+      <!-- Engagement Stats -->
+      
+      <div class="flex items-center gap-4">
+          <!-- Likes -->
+        <div class="flex items-center gap-1.5 text-gray-600 hover:text-green-600 transition-colors group/like cursor-pointer">
+          <div class="p-1.5 rounded-lg bg-gray-50 group-hover/like:bg-green-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-sm">{{ post.likes || 0 }}</span>
+        </div>
+
+        <!-- Dislikes -->
+        <div class="flex items-center gap-1.5 text-gray-600 hover:text-red-600 transition-colors group/dislike cursor-pointer">
+          <div class="p-1.5 rounded-lg bg-gray-50 group-hover/dislike:bg-red-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 01.485.06l3.76.94m-7 10v5a2 2 0 002 2h.096c.5 0 .905-.405.905-.904 0-.715.211-1.413.608-2.008L17 13V4m-7 10h2m5-10h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.5"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-sm">{{ post.dislikes || 0 }}</span>
+        </div>
+      </div>
+
+      <!-- Read More Button -->
+      <div class="flex items-center gap-1.5">
+  <a
+    [routerLink]="['/post', post.id]"
+    class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-md hover:shadow-lg group/btn"
+  >
+    <span>Read More</span>
+    <svg class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+    </svg>
+  </a>
+</div>
+    
+  </div>
+
+  <!-- Hover Effect Border -->
+  <div class="absolute inset-0 rounded-2xl ring-2 ring-blue-500 ring-opacity-0 group-hover:ring-opacity-20 transition-all duration-300 pointer-events-none"></div>
+</div>

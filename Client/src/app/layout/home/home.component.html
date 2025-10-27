@@ -1,0 +1,221 @@
+<!-- 🔍 Filter & Search Bar -->
+<div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200 p-4 sm:p-6 mb-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+      <!-- Search Box -->
+      <div class="relative flex-1">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          placeholder="Search posts by title, content..."
+          class="w-full border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent rounded-xl py-3 pl-11 pr-4 text-gray-700 placeholder-gray-400 transition-all outline-none shadow-sm hover:shadow-md"
+        />
+        <button
+          *ngIf="searchTerm"
+          (click)="searchTerm = ''; onSearch()"
+          class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="relative w-full lg:w-56">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+          </svg>
+        </div>
+        <select
+          [(ngModel)]="categoryId"
+          (change)="onFilterCategory(categoryId)"
+          class="w-full border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent rounded-xl py-3 pl-11 pr-10 text-gray-700 transition-all appearance-none outline-none shadow-sm hover:shadow-md cursor-pointer bg-white"
+        >
+          <option [ngValue]="null">All Categories</option>
+          <option *ngFor="let cat of categories" [ngValue]="cat.id">
+            {{ cat.name }}
+          </option>
+        </select>
+        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Sorting Filter -->
+      <div class="relative w-full lg:w-56">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+          </svg>
+        </div>
+        <select
+          [(ngModel)]="sort"
+          (change)="onSortChange(sort)"
+          class="w-full border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent rounded-xl py-3 pl-11 pr-10 text-gray-700 transition-all appearance-none outline-none shadow-sm hover:shadow-md cursor-pointer bg-white"
+        >
+          <option value="">Default Sort</option>
+          <option value="date_desc">📅 Newest First</option>
+          <option value="date_asc">📅 Oldest First</option>
+          <option value="title">🔤 Title (A–Z)</option>
+        </select>
+        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Filters Badge -->
+    <div class="flex flex-wrap items-center gap-2 mt-4" *ngIf="searchTerm || categoryId || sort">
+      <span class="text-xs font-medium text-gray-500">Active filters:</span>
+      
+      <span *ngIf="searchTerm" class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        Search: "{{ searchTerm }}"
+        <button (click)="searchTerm = ''; onSearch()" class="hover:text-blue-900">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </span>
+
+      <span *ngIf="categoryId" class="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+        </svg>
+        Category
+        <button (click)="categoryId = null; onFilterCategory(null)" class="hover:text-purple-900">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </span>
+
+      <span *ngIf="sort" class="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+        </svg>
+        Sorted
+        <button (click)="sort = ''; onSortChange('')" class="hover:text-green-900">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- 🧩 Feed Layout -->
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- Posts Count Header -->
+  <div class="mb-6 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+      </svg>
+      <h2 class="text-lg font-semibold text-gray-700">
+        {{ totalPosts }} {{ totalPosts === 1 ? 'Post' : 'Posts' }}
+      </h2>
+    </div>
+  </div>
+
+  <!-- Posts Grid -->
+  <div class="flex flex-col gap-5 ">
+    <app-post-card 
+      *ngFor="let post of posts; trackBy: trackByPostId" 
+      [post]="post"
+      class="transform transition-all duration-300 hover:scale-[1.02]"
+    ></app-post-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="posts.length === 0" class="text-center py-16">
+    <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-4">
+      <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+    <h3 class="text-xl font-semibold text-gray-700 mb-2">No posts found</h3>
+    <p class="text-gray-500 mb-6">Try adjusting your filters or search terms</p>
+    <button 
+      (click)="searchTerm = ''; categoryId = null; sort = ''; onSearch()"
+      class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+      </svg>
+      Clear all filters
+    </button>
+  </div>
+</div>
+
+<!-- 📄 Pagination -->
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-8" *ngIf="totalPosts > pageSize">
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Page Info -->
+    <div class="text-sm text-gray-600">
+      Showing <span class="font-semibold text-gray-900">{{ (page - 1) * pageSize + 1 }}</span> to 
+      <span class="font-semibold text-gray-900">{{ Math.min(page * pageSize, totalPosts) }}</span> of 
+      <span class="font-semibold text-gray-900">{{ totalPosts }}</span> results
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="flex items-center gap-1">
+      <button
+        class="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-l-xl font-medium text-gray-700 bg-white hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-gray-700 disabled:hover:border-gray-300"
+        [disabled]="page === 1"
+        (click)="onPageChange(page - 1)"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span class="hidden sm:inline">Previous</span>
+      </button>
+
+      <!-- Page Numbers (show on larger screens) -->
+      <div class="hidden md:flex items-center gap-1">
+        <!-- <button
+          *ngFor="let pageNum of getPageNumbers()"
+          (click)="pageNum !== '...' && onPageChange(+pageNum)"
+          [disabled]="pageNum === '...'"
+          [class.bg-blue-600]="pageNum === page"
+          [class.text-white]="pageNum === page"
+          [class.hover:bg-blue-700]="pageNum === page"
+          class="px-4 py-2 border border-gray-300 font-medium text-gray-700 bg-white hover:bg-gray-50 transition-all disabled:cursor-default disabled:hover:bg-white min-w-[44px]"
+        >
+          {{ pageNum }}
+        </button>
+      </div> -->
+
+      <!-- Current Page (mobile) -->
+      <div class="md:hidden px-4 py-2 border-t border-b border-gray-300 font-semibold text-gray-700 bg-gray-50">
+        {{ page }} / {{ Math.ceil(totalPosts / pageSize) }}
+      </div>
+
+      <button
+        class="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-r-xl font-medium text-gray-700 bg-white hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-gray-700 disabled:hover:border-gray-300"
+        [disabled]="page * pageSize >= totalPosts"
+        (click)="onPageChange(page + 1)"
+      >
+        <span class="hidden sm:inline">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
